@@ -1,7 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import CompanyHero from "@/components/company-detail/CompanyHero";
-import DetailCardPanel from "@/components/company-detail/DetailCardPanel";
 import OverviewTab from "@/components/company-detail/OverviewTab";
 import BusinessMarketTab from "@/components/company-detail/BusinessMarketTab";
 import LeadershipTab from "@/components/company-detail/LeadershipTab";
@@ -44,15 +43,8 @@ export default function CompanyDetail() {
 
   return (
     <AppLayout>
-      {/* Hero + Side Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 mb-6">
-        <CompanyHero company={company} />
-        <div className="lg:pt-10">
-          <DetailCardPanel company={company} />
-        </div>
-      </div>
+      <CompanyHero company={company} />
 
-      {/* Remaining Tabs */}
       <Tabs defaultValue="overview" className="w-full">
         <TabsList className="w-full justify-start overflow-x-auto scrollbar-hide flex-nowrap bg-transparent border-b border-border rounded-none px-0 h-auto gap-0">
           {tabs.map((tab) => (
