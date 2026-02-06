@@ -1,14 +1,12 @@
 import { useParams, useNavigate } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import CompanyHero from "@/components/company-detail/CompanyHero";
+import DetailCardPanel from "@/components/company-detail/DetailCardPanel";
 import OverviewTab from "@/components/company-detail/OverviewTab";
 import BusinessMarketTab from "@/components/company-detail/BusinessMarketTab";
 import LeadershipTab from "@/components/company-detail/LeadershipTab";
 import FinancialsTab from "@/components/company-detail/FinancialsTab";
 import TechnologyTab from "@/components/company-detail/TechnologyTab";
-import SkillsTab from "@/components/company-detail/SkillsTab";
-import InnovXTab from "@/components/company-detail/InnovXTab";
-import HiringRoundsTab from "@/components/company-detail/HiringRoundsTab";
 import CultureTab from "@/components/company-detail/CultureTab";
 import RiskComplianceTab from "@/components/company-detail/RiskComplianceTab";
 import StrategyTab from "@/components/company-detail/StrategyTab";
@@ -21,9 +19,6 @@ const tabs = [
   { value: "leadership", label: "Leadership" },
   { value: "financials", label: "Financials" },
   { value: "technology", label: "Tech & Innovation" },
-  { value: "skills", label: "Skills" },
-  { value: "innovx", label: "InnovX" },
-  { value: "hiring", label: "Hiring Rounds" },
   { value: "culture", label: "Culture & Work Life" },
   { value: "risk", label: "Risk & ESG" },
   { value: "strategy", label: "Strategy & Outlook" },
@@ -49,7 +44,15 @@ export default function CompanyDetail() {
 
   return (
     <AppLayout>
-      <CompanyHero company={company} />
+      {/* Hero + Side Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 mb-6">
+        <CompanyHero company={company} />
+        <div className="lg:pt-10">
+          <DetailCardPanel company={company} />
+        </div>
+      </div>
+
+      {/* Remaining Tabs */}
       <Tabs defaultValue="overview" className="w-full">
         <TabsList className="w-full justify-start overflow-x-auto scrollbar-hide flex-nowrap bg-transparent border-b border-border rounded-none px-0 h-auto gap-0">
           {tabs.map((tab) => (
@@ -67,9 +70,6 @@ export default function CompanyDetail() {
         <TabsContent value="leadership"><LeadershipTab company={company} /></TabsContent>
         <TabsContent value="financials"><FinancialsTab company={company} /></TabsContent>
         <TabsContent value="technology"><TechnologyTab company={company} /></TabsContent>
-        <TabsContent value="skills"><SkillsTab company={company} /></TabsContent>
-        <TabsContent value="innovx"><InnovXTab company={company} /></TabsContent>
-        <TabsContent value="hiring"><HiringRoundsTab company={company} /></TabsContent>
         <TabsContent value="culture"><CultureTab company={company} /></TabsContent>
         <TabsContent value="risk"><RiskComplianceTab company={company} /></TabsContent>
         <TabsContent value="strategy"><StrategyTab company={company} /></TabsContent>
