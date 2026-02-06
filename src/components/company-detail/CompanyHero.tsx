@@ -18,7 +18,7 @@ export default function CompanyHero({ company }: CompanyHeroProps) {
   ].filter((l) => l.url && l.url !== "NA");
 
   return (
-    <div className="mb-6">
+    <div>
       <button onClick={() => navigate(-1)} className="mb-4 text-sm text-muted-foreground hover:text-foreground transition-colors">
         ← Back
       </button>
