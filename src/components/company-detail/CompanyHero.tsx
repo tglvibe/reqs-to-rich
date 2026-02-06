@@ -71,7 +71,7 @@ export default function CompanyHero({ company }: CompanyHeroProps) {
           </div>
 
           {/* Right: Detail Cards */}
-          <div className="lg:w-[260px] lg:shrink-0 border-t lg:border-t-0 lg:border-l border-border pt-4 lg:pt-0 lg:pl-6">
+          <div className="lg:w-[200px] lg:shrink-0 border-t lg:border-t-0 lg:border-l border-border pt-4 lg:pt-0 lg:pl-5">
             <DetailCardPanel company={company} />
           </div>
         </div>
